@@ -1,6 +1,3 @@
-## Candy Language
-一个基于 Class 实现的面向对象、函数式和动态类型脚本语言，拥有简单的流程控制、异常处理等特性。
-
 ## 在 Linux 上构建
 因为 Candy 语言是使用 Java 写的，所以需要 Java 运行时环境。
 
@@ -25,7 +22,7 @@ alias candy='java -jar --add-opens java.base/java.lang=ALL-UNNAMED $CANDY_HOME/l
 candy --help
 ```
 
-## 在 Linux 上运行第一个程序
+## 运行你的第一个程序
 
 创建 my_first.cd 文件
 ``` candy
@@ -33,14 +30,11 @@ println("Hello World.")
 ```
 
 运行
-``` shell
+```
 candy my_first.cd
 ```
 
 预期输出：
-``` shell
+```
 Hello World.
 ```
-
-## 性能
-因为是使用 Java 编写的虚拟机，所以性能可能不太乐观。相对于其他脚本语言，在没有 JIT 的优化下可能要慢几倍。
