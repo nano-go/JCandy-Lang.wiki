@@ -135,6 +135,11 @@ map["c"] = 2 // add a new mapping.
 println(map["c"]) // print 2
 ```
 
+注意！Map 字面量不可作为语句出现在程序中，他会被识别为一个语句块。
+```
+{"a": 0, "b": 1} // syntax error.
+```
+
 ## Function
 在 Candy 中，函数也是对象。
 
