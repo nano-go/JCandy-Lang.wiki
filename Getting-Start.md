@@ -38,17 +38,3 @@ candy my_first.cd
 ```
 Hello World.
 ```
-
-## 基础语法
-Candy 程序由语句和表达式组成。
-```
-var a = 5
-println(a); // 末尾的 ';' 是可选的。
-```
-
-大括号风格，使用大括号来表示一个语句块。
-```
-if (a > b) {
-    println(a)
-}
-```
