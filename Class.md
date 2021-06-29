@@ -23,9 +23,10 @@ println(user1.name) // nano1
 ```
 
 类中的方法也可以像初始化器那样定义，它们都会接受一个隐式的 `this` 指针来表示当前的对象。
+
 这个有点像一些编程语言中的 `self`，不过它是隐式的。
 ```
-fun sqrt(n) {}
+fun sqrt(n) { ... }
 class Point {
      fun init(x, y) {
         this.x = x
@@ -52,7 +53,7 @@ class Foo {
     }
 }
 
-class Bar {
+class Bar : Foo {
     fun printBar() {
         println("Bar")
     }
@@ -61,3 +62,89 @@ var bar = Bar() // print 'Foo Initializer'
 bar.printBar() // print 'Bar'
 bar.printFoo() // print 'Foo'
 ```
+
+如果子类重写了初始化器，那么应该在初始化器最开始调用父类的初始化器。
+
+可以通过 `super.xxx` 来调用父类的方法。
+```
+class Foo {
+    fun init(value) {
+        this.value = value
+    }
+    fun printValue() {
+        println(this.value)
+    }
+}
+
+class Bar : Foo {
+    fun init() {
+        super.init(5)
+    }
+    
+    fun printValue() {
+        println(this.value*2)
+    }
+    
+    fun superPrintValue() {
+        super.printValue()
+    }
+}
+var bar = Bar()
+bar.printValue() // print 10
+bar.superPrintValue() // print 5
+```
+
+如果访问的父类方法不存在，它会抛出 `AttributeError` 异常来提示用户该属性未找到。
+
+```
+class Foo {
+    fun init(value) {
+        this.value = value
+    }
+    
+    fun printValue() {
+        println(this.value)
+    }
+}
+
+class Bar : Foo {
+    fun init() {
+        super.init(5)
+    }
+    
+    fun superPrintValue() {
+        super.printValua()
+    }
+}
+
+var bar = Bar()
+bar.superPrintValue()
+```
+
+输出：
+```
+AttributeError: The attribute 'printValua' is not found in the super class 'Foo'.
+    at superPrintValue (xxx.cd.17)
+    at xxx.cd (tmp.cd:21)
+```
+
+Candy 语言并不支持多继承。
+
+## Built-in Classes
+
+对于一些内置的类，有一些类是不可继承的，有一些类你也无法调用它的初始化器去创建实例。  
+
+下面列出相对应的表格：
+
+| 类           | 可继承  | 可实例化 |
+|:------------:|:------:|:--------:|
+| Integer      | false  | false    |
+| Double       | false  | false    |
+| String       | false  | false    |
+| Callable     | false  | false    |
+| Array        | false  | true     |
+| Map          | false  | true     |
+| Tuple        | false  | true     |
+| Range        | false  | true     |
+| Module       | false  | false    |
+| Error 及子类  | true   | true     |
