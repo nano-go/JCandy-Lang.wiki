@@ -12,7 +12,7 @@ var d = 5.0
 // 当整型加浮点型时会进行隐式转换，结果为浮点型。
 println(i + d) // 10.0
 ```
-数字类型支持 +, -, *, /, % 操作符。
+数字类型支持 `+, -, *, /, %` 操作符。
 
 ## Bool
 
@@ -25,7 +25,7 @@ else
 // will print false
 ```
 
-在条件表达式中， null 被默认为 false 类型，可以通过这样的特性来检测对象是否为 null。
+在条件表达式中， `null` 被默认为 `false` 类型，可以通过这样的特性来检测对象是否为 `null`。
 ```
 if (obj) println("Obj is not null.")
 else println("Obj is null.")
@@ -42,17 +42,17 @@ var str = "Hello World"
 println(str)
 ```
 
-字符串支持与所有类型进行加法操作，在连接时，会调用另一个对象的 _str 方法获取它的字符串值。
+字符串支持与所有类型进行加法操作，在连接时，会调用另一个对象的 `_str` 方法获取它的字符串值。
 ``` candy
 println("Integer: " + 5) // Integer: 5
 println("Double: " + 5.5) // Double: 5.5
 println("Strstr: " + "- -") // Strstr: - -
 ```
 
-但要注意如果一个对象重载了加法运算符，那么它可能就不支持与 String 对象连接。
+但要注意如果一个对象重载了加法运算符，那么它可能就不支持与 `String` 对象连接。
 
 ## Array
-数组表示一组对象，它重载了 _getItem 方法，你可以通过操作符 'arr[i]' 去访问第 i 个元素，不过要注意， i 必须是整型。
+数组表示一组对象，它重载了 `_getItem` 方法，你可以通过操作符 `arr[i]` 去访问第 i 个元素，不过要注意， i 必须是整型。
 
 ```
 var arr = [1, 2, 3, 4]
@@ -64,14 +64,14 @@ arr[0] = 2
 println(arr[0]) // is 2
 ```
 
-你可以通过 for 循环快速遍历一个数组。
+你可以通过 `for` 循环快速遍历一个数组。
 ```
 for (i in arr) {
     println(i)
 }
 ```
 
-Array 的 size 方法可以获取一个数组的长度。
+`Array` 的 `size` 方法可以获取一个数组的长度。
 ```
 var arr = [1, 2, 3, 4]
 println(arr.size()) // is 4
@@ -106,7 +106,7 @@ var tuple = (1,)
 println(tuple) // (1) is a tuple.
 ```
 
-通过数组的 toTuple 方法可以轻易的将数组转换成元组。
+通过数组的 `toTuple` 方法可以轻易的将数组转换成元组。
 ```
 var tuple = [1, 2, 3].toTuple()
 println(tuple) // (1, 2, 3)
@@ -122,9 +122,9 @@ tuple[0] // correct.
 通样，你也可以迭代元组，这里就不演示了。
 
 ## Map
-Map 可以将一个 Key 和一个 Value 进行映射，它可以储存多个映射。
+`Map` 可以将一个 Key 和一个 Value 进行映射，它可以储存多个映射。
 
-Map 重载了操作符 'map[key]'，你可以通过这样的方式来根据 Key 访问或者设置相对应的 Value.
+`Map` 重载了操作符 `map[key]`，你可以通过这样的方式来根据 Key 访问或者设置相对应的 Value.
 ```
 var map = {"a": 0, "b": 1}
 println(map["a"]) // print 0
@@ -135,15 +135,15 @@ map["c"] = 2 // add a new mapping.
 println(map["c"]) // print 2
 ```
 
-注意！Map 字面量不可作为语句出现在程序中，他会被识别为一个语句块。
+注意！`Map` 字面量不可作为语句出现在程序中，他会被识别为一个语句块。
 ```
 {"a": 0, "b": 1} // syntax error.
 ```
 
 ## Function
-在 Candy 中，函数也是对象。
+在 Candy 语言中，函数也是对象。
 
-通过 fun 关键字声明一个函数。
+通过 `fun` 关键字声明一个函数。
 ```
 fun max(a, b) {
     return a > b ? a : b
@@ -160,7 +160,7 @@ foreach([1, 2, 3], print) // will print 123
 ```
 
 ## Lambda 表达式
-Candy 提供了匿名函数支持。通过 lambda 关键字来编写匿名函数。
+Candy 提供了匿名函数支持。通过 `lambda` 关键字来编写匿名函数。
 ```
 fun foreach(arr, fn) {
     for (e in arr) fn(e)
